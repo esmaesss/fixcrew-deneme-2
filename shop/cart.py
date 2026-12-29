@@ -6,6 +6,8 @@ class Cart:
         self.items = {}
 
     def add(self, product_id: int, price: int, quantity: int = 1) -> None:
+        if quantity <= 0:
+            raise ValueError("quantity must be positive")
         old_price, old_quantity = self.items.get(product_id, (price, 0))
         self.items[product_id] = (price, old_quantity + quantity)
 
