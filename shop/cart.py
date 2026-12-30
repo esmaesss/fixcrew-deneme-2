@@ -19,6 +19,10 @@ class Cart:
         """Return whether nothing is in the cart."""
         return not self.items
 
+    def product_count(self) -> int:
+        """Return how many different products are in the cart."""
+        return len(self.items)
+
     def getSum(self, discount: float = 0.0, *, shipping: int = 500) -> int:
         """Return the total in cents. Shipping is free from 100.00 upwards."""
         total = sum(price * quantity for price, quantity in self.items.values())
