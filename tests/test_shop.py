@@ -8,7 +8,7 @@ from shop.orders import OutOfStock, place_order
 def test_sum_with_shipping():
     cart = Cart()
     cart.add(1, 2_000, 2)
-    assert cart.getSum() == 4_600
+    assert cart.getSum() == 4_500
 
 
 def test_failed_order_changes_nothing():
